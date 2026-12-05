@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawRescue - Animal Rescue</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f3faf5;
+  color: #18332b;
+}
+header {
+  background: #176b55;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+.hero {
+  text-align: center;
+  padding: 45px 20px;
+  background: #e5f4e9;
+}
+h1 { font-size: 38px; }
+button {
+  background: #176b55;
+  color: white;
+  border: 0;
+  padding: 13px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+section {
+  padding: 25px 6%;
+}
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin: 15px 0;
+}
+input, select, textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 9px 0 18px;
+  border: 1px solid #bbb;
+  border-radius: 7px;
+  box-sizing: border-box;
+}
+label { font-weight: bold; }
+a { color: #176b55; }
+footer {
+  background: #176b55;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>🐾 PawRescue</h2>
+  <p>Be their voice. Help them get rescued.</p>
+</header>
+
+<div class="hero">
+  <h1>Save Animals ❤️</h1>
+  <p>Every animal deserves love, care and protection.</p>
+  <a href="#report"><button>REPORT AN ANIMAL</button></a>
+</div>
+
+<section>
+  <h2>Our Mission 🐶</h2>
+  <div class="card">
+    Help injured, abandoned and helpless animals
+    by connecting people who report them with
+    animal rescue helpers.
+  </div>
+</section>
+
+<section id="report">
+  <h2>🚨 Report an Animal in Need</h2>
+
+  <div class="card">
+    <form id="rescueForm">
+
+      <label>Your Name</label>
+      <input id="name" required>
+
+      <label>Your Phone Number</label>
+      <input id="phone" type="tel" required>
+
+      <label>Animal Type</label>
+      <select id="animal" required>
+        <option value="">Select animal</option>
+        <option>Dog</option>
+        <option>Cat</option>
+        <option>Cow</option>
+        <option>Bird</option>
+        <option>Other</option>
+      </select>
+
+      <label>What happened?</label>
+      <textarea id="details" required></textarea>
+
+      <h3>📍 Animal Location</h3>
+      <button type="button" onclick="getLocation()">
+        Get My Current Location
+      </button>
+
+      <p id="locationStatus">
+        Location not added yet.
+      </p>
+
+      <div id="mapLink"></div>
+
+      <br>
+      <button type="submit">
+        SEND RESCUE REQUEST
+      </button>
+
+    </form>
+  </div>
+</section>
+
+<section>
+  <h2>📞 Contact Rescue Team</h2>
+  <div class="card">
+    <h3>+91 99117 01986</h3>
+    <a href="https://wa.me/919911701986">
+      Contact on WhatsApp
+    </a>
+  </div>
+</section>
+
+<footer>
+  <p>🐾 PawRescue | Together We Can Save Lives</p>
+  <p>Be kind to every living creature ❤️</p>
+</footer>
+
+<script>
+let latitude = null;
+let longitude = null;
+
+function getLocation() {
+
+  if (!navigator.geolocation) {
+    alert("Location is not supported.");
+    return;
+  }
+
+  document.getElementById("locationStatus").innerText =
+    "Requesting location permission...";
+
+  navigator.geolocation.getCurrentPosition(
+
+    function(position) {
+
+      latitude = position.coords.latitude;
+      longitude = position.coords.longitude;
+
+      let mapURL =
+        "https://www.google.com/maps?q=" +
+        latitude + "," + longitude;
+
+      document.getElementById("locationStatus").innerText =
+        "Location captured successfully!";
+
+      document.getElementById("mapLink").innerHTML =
+        '<a href="' + mapURL +
+        '" target="_blank">View Location on Google Maps</a>';
+
+    },
+
+    function() {
+      document.getElementById("locationStatus").innerText =
+        "Location unavailable. Please enter a nearby landmark in the description.";
+    }
+  );
+}
+
+document.getElementById("rescueForm").addEventListener(
+  "submit", function(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let phone = document.getElementById("phone").value;
+    let animal = document.getElementById("animal").value;
+    let details = document.getElementById("details").value;
+
+    let location = latitude !== null
+      ? "https://www.google.com/maps?q=" +
+        latitude + "," + longitude
+      : "GPS location not shared. Check description for landmark.";
+
+    let message =
+      "🐾 NEW ANIMAL RESCUE REQUEST\n\n" +
+      "Name: " + name + "\n" +
+      "Phone: " + phone + "\n" +
+      "Animal: " + animal + "\n" +
+      "Details: " + details + "\n" +
+      "Location: " + location;
+
+    let whatsappURL =
+      "https://wa.me/919911701986?text=" +
+      encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+  }
+);
+</script>
+
+</body>
+</html>
